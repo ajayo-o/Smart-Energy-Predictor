@@ -9,7 +9,7 @@ from datetime import datetime
 model = joblib.load('energy_model.pkl')
 
 # Replace with your actual API key
-API_KEY = "99dca8b33356ea19b089e0e5ae9d94ec"
+API_KEY = st.secrets["weather_key"]
 
 # 2. Sidebar - Advanced Location & Time Inputs
 st.sidebar.title("📍 Regional Command Center")
@@ -71,4 +71,5 @@ if st.button("Run Real-Time Analysis"):
         col3.metric("Air Temp", f"{temp}°C")
         
     else:
+
         st.error("Invalid API Key or Location. Please check settings.")
